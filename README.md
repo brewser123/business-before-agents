@@ -74,20 +74,20 @@ Completed assessments include this disclosure and ask for a simple acknowledgmen
 
 ### Not sure how to use GitHub or install files?
 
-You do not need to understand Git, use a terminal, or write code. Open ChatGPT or Claude and ask it to guide you through [BOOTSTRAP.md](BOOTSTRAP.md), one step at a time. The public website provides a ready-to-copy setup prompt.
+You do not need to understand Git, use a terminal, or write code. Paste the [website's assisted setup prompt](https://business-before-agents.pureboard1.chatgpt.site/install) into a capable AI chat tool and ask it to guide you through [BOOTSTRAP.md](BOOTSTRAP.md), one step at a time. The prompt asks the tool to prove file access before requesting business information. ChatGPT, Claude, Gemini, and Microsoft Copilot are plausible choices; Meta Muse is an untested candidate. No tool is considered set up until it has actually verified every required file. Available features and file retention vary by product and account.
 
-If you download the ZIP, compare its SHA-256 checksum with `SHA256SUMS.txt` attached to the [current GitHub Release](https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.4) before opening it. The [website's browser checker](https://business-before-agents.pureboard1.chatgpt.site/install#verify-download) can do this on your device without Git or a terminal. A mismatched ZIP must not be used. An AI assistant should report a checksum match only if it actually calculated the downloaded file's hash; a browser-check result relayed by the user is user-reported.
+If you download the ZIP, compare its SHA-256 checksum with `SHA256SUMS.txt` attached to the [current GitHub Release](https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.5) before opening it. The [website's browser checker](https://business-before-agents.pureboard1.chatgpt.site/install#verify-download) can do this on your device without Git or a terminal. A mismatched ZIP must not be used. An AI assistant should report a checksum match only if it actually calculated the downloaded file's hash; a browser-check result relayed by the user is user-reported.
 
 ### Manual setup
 
-1. Choose a setup guide under `platforms/`.
+1. Start with `BOOTSTRAP.md`. Use a matching guide under `platforms/` if one is available for your tool.
 2. Review `privacy/PRIVACY.md` before sharing business information.
-3. Use `bootstrap.json` to verify and load the required files into your private AI Project's sources, instructions, or knowledge area.
+3. Use `bootstrap.json` to verify and load the required files into a private chat or workspace. Save approved checkpoints separately so you can resume if that tool cannot retain the files.
 4. Copy `templates/BUSINESS_STATE_TEMPLATE.md` into private, access-controlled storage.
 5. Begin with: **“Start the Business Before Agents discovery interview.”**
 6. Review and approve each checkpoint before the consultant treats it as established fact.
 7. When you want to stop, say: **“Pause and create my resume checkpoint.”** Save the approved checkpoint with your private business-state file.
-8. When you return, say: **“Resume from my last approved checkpoint.”** Provide the checkpoint if the AI Project cannot retrieve it.
+8. When you return, say: **“Resume from my last approved checkpoint.”** Provide the checkpoint if the AI tool cannot retrieve it.
 
 ## Privacy boundary
 
@@ -105,7 +105,7 @@ The framework supports businesses in any lawful industry, including travel and h
 
 - `core/` — consultant behavior, principles, discovery, evidence, and governance
 - `privacy/` — privacy, classification, and local deployment guidance
-- `platforms/` — ChatGPT, Claude, and local-AI setup instructions
+- `platforms/` — optional ChatGPT, Claude, and local-AI setup notes; the assisted prompt and `BOOTSTRAP.md` are shared across capable chat tools
 - `templates/` — private business-state and assessment templates
 - `examples/` — fictional, non-travel examples
 - `references/` — evidence notes, external studies, standards, and news examples
@@ -137,9 +137,9 @@ See [LICENSE](LICENSE) for the exact scope and [ATTRIBUTION.md](ATTRIBUTION.md) 
 
 ## Experimental build-handoff extension
 
-The `v0.1-preview.4` guided release ends with assessment and advisory recommendations. Development on `main` also includes an [experimental implementation handoff](experimental/agentic-build-handoff/README.md). Its v0.4 draft starts with a short internal trial for low-risk questions and offers more detailed validation and blueprint materials when the risk or evidence claim requires them.
+The `v0.1-preview.5` guided release ends with assessment and advisory recommendations. Development on `main` also includes an [experimental implementation handoff](experimental/agentic-build-handoff/README.md). Its v0.4 draft starts with a short internal trial for low-risk questions and offers more detailed validation and blueprint materials when the risk or evidence claim requires them.
 
 This extension is not part of the stable guided installation or downloadable v0.1 package. It is intentionally gated and supports four outcomes: a bounded agentic pilot, simpler assistance or automation, defer pending evidence or controls, or do not build. It must not be treated as production authorization or an automatically deployable system.
 
-The [assessment template](templates/PRELIMINARY_ASSESSMENT_TEMPLATE.md) now offers an optional copy-and-paste prompt after an owner approves a completed assessment. It asks the chat tool to verify that it can read the public extension files, help the owner protect private business details, and prepare a small proposed handoff for review. It does not start a trial or authorize development. Owners can also copy the prompt from the [plain-language extension page](dist/extension.html). The website ZIP and the `v0.1-preview.4` guided setup contain this prompt; the earlier `v0.1-preview` tag remains unchanged.
+The [assessment template](templates/PRELIMINARY_ASSESSMENT_TEMPLATE.md) now offers an optional copy-and-paste prompt after an owner approves a completed assessment. It asks the chat tool to verify that it can read the public extension files, help the owner protect private business details, and prepare a small proposed handoff for review. It does not start a trial or authorize development. Owners can also copy the prompt from the [plain-language extension page](dist/extension.html). The website ZIP and the `v0.1-preview.5` guided setup contain this prompt; the earlier `v0.1-preview` tag remains unchanged.
 

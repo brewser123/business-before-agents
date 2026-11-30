@@ -11,8 +11,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
-ARCHIVE = DIST / "business-before-agents-v0.1-preview.4.zip"
-PREFIX = "business-before-agents-v0.1-preview.4/"
+ARCHIVE = DIST / "business-before-agents-v0.1-preview.5.zip"
+PREFIX = "business-before-agents-v0.1-preview.5/"
 PACKAGE_EXTRAS = {
     "ATTRIBUTION.md", "BOOTSTRAP.md", "LICENSE", "SECURITY.md",
     "LICENSES/CC-BY-4.0.txt", "LICENSES/MIT.txt", "bootstrap.json",
@@ -62,6 +62,11 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(previous.read_bytes()).hexdigest(),
             "6f6678d9019b0cd4ca13db3adedc35f3fb3ce8349506cafd6d2695497ed17380",
+        )
+        previous = DIST / "business-before-agents-v0.1-preview.4.zip"
+        self.assertEqual(
+            hashlib.sha256(previous.read_bytes()).hexdigest(),
+            "ecf3ebe90f76c6a6cfea5a33a3b7a2a889949f144dc9332fd510da83abbea237",
         )
 
     def test_download_checksum_matches_archive_and_checker(self):
