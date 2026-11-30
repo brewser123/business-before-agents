@@ -2,18 +2,18 @@
 
 ## Supported material
 
-Security reports are welcome for the current `main` branch, the public website, and the `v0.1-preview.4` framework archive. The original `v0.1-preview` tag remains an earlier snapshot. The experimental handoff is planning guidance and does not authorize live system access or deployment.
+Security reports are welcome for the current `main` branch, the public website, and the `v0.1-preview.5` framework archive. The original `v0.1-preview` tag remains an earlier snapshot. The experimental handoff is planning guidance and does not authorize live system access or deployment.
 
 ## Verify the current release
 
-Before opening the ZIP, compare its SHA-256 checksum with `SHA256SUMS.txt` on the [official Release](https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.4). The website's browser checker can calculate this locally. A mismatch means the file must not be used.
+Before opening the ZIP, compare its SHA-256 checksum with `SHA256SUMS.txt` on the [official Release](https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.5). The website's browser checker can calculate this locally. A mismatch means the file must not be used.
 
 Technical users can also verify that the downloaded ZIP is an exact asset of the immutable Release and was rebuilt by the tagged GitHub Actions workflow:
 
 ```sh
-gh release verify v0.1-preview.4
-gh release verify-asset v0.1-preview.4 business-before-agents-v0.1-preview.4.zip
-gh attestation verify business-before-agents-v0.1-preview.4.zip --repo brewser123/business-before-agents --source-ref refs/tags/v0.1-preview.4 --signer-workflow brewser123/business-before-agents/.github/workflows/preview-build-provenance.yml
+gh release verify v0.1-preview.5
+gh release verify-asset v0.1-preview.5 business-before-agents-v0.1-preview.5.zip
+gh attestation verify business-before-agents-v0.1-preview.5.zip --repo brewser123/business-before-agents --source-ref refs/tags/v0.1-preview.5 --signer-workflow brewser123/business-before-agents/.github/workflows/preview-build-provenance.yml
 ```
 
 The commands require GitHub CLI and network access. An AI assistant should report these checks as complete only if it actually ran them successfully against the downloaded file.
