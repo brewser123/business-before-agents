@@ -24,6 +24,8 @@ Do not treat a skill as an agent, a new employee, a permission grant, or proof t
 - Versioned test cases, including a normal case, an ambiguous case, a harmful or unauthorized request, and an injected instruction in retrieved content:
 - Owner acceptance measure and fallback if the skill fails:
 
+If you plan to record a workflow, first check what the recorder can capture (including other windows, titles, or clipboard contents), where it stores the recording, and what it sends to whom. Use a clean workspace with fictional examples. Start recording only if the approved scope covers capture, storage, and any automatic transfer. Before using a separate analysis service, check that the scope covers the data it receives. If only local capture is approved, keep the recording local and finish the steps by hand. If the scope is unclear or written steps suffice, skip recording and write the procedure by hand.
+
 If approved for authoring, package the reusable core as a `SKILL.md` with `name` and `description` frontmatter and concise instructions; keep any supporting references, scripts, or templates beside it. Verify discovery, packaging, and tool behavior separately in each selected host. Do not claim that one installation works identically in every product.
 
 ## Safety and legal pre-use review
