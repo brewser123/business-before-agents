@@ -1,5 +1,14 @@
 const copyButtons = document.querySelectorAll('[data-prompt], [data-copy-target]');
 
+const recordAnalyticsEvent = (eventName) => {
+  if (!eventName || typeof window.umami?.track !== 'function') return;
+  try {
+    window.umami.track(eventName);
+  } catch {
+    // Analytics must never interrupt a successful clipboard action.
+  }
+};
+
 copyButtons.forEach((copyButton) => {
   copyButton.addEventListener('click', async () => {
     const target = copyButton.dataset.copyTarget
@@ -15,6 +24,7 @@ copyButtons.forEach((copyButton) => {
 
     try {
       await navigator.clipboard.writeText(prompt);
+      recordAnalyticsEvent(copyButton.dataset.analyticsEvent);
       if (copyStatus) copyStatus.textContent = 'Copied to your clipboard.';
       copyButton.textContent = copyButton.dataset.copiedLabel || 'Copied';
       window.setTimeout(() => {
@@ -68,7 +78,7 @@ if (zipCheckFile && zipCheckStatus) {
       const hash = await crypto.subtle.digest('SHA-256', bytes);
       const actual = [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
       if (actual === zipCheckFile.dataset.sha256) {
-        zipCheckStatus.textContent = 'Checksum verified: this ZIP matches the published v0.1-preview.5 download.';
+        zipCheckStatus.textContent = 'Checksum verified: this ZIP matches the published v0.1-preview.6 download.';
       } else {
         zipCheckStatus.textContent = 'Checksum does not match. Do not use this ZIP. Download it again from the official release.';
       }

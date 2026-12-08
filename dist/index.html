@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://gateway.umami.is; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="description" content="Business Before Agents is a free, industry-neutral framework for understanding your business before adopting AI agents or automation.">
   <title>Business Before Agents</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b95029de-4117-4ffe-8521-6fcc055de2a6" data-domains="business-before-agents.pureboard1.chatgpt.site" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,8 +36,8 @@
         <h1>Understand the business before you automate it.</h1>
         <p class="hero-lede">Business Before Agents helps owners establish an honest, useful baseline before choosing AI tools, building agents, or redesigning work.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="install.html">Ask your AI to guide you</a>
-          <a class="button button-secondary" href="business-before-agents-v0.1-preview.5.zip" download>Download the framework</a>
+          <a class="button button-primary" href="install.html" data-umami-event="Ask AI guide clicked">Ask your AI to guide you</a>
+          <a class="button button-secondary" href="business-before-agents-v0.1-preview.6.zip" download>Download the framework</a>
         </div>
         <p class="fine-print">Downloaded the ZIP? <a href="install.html#verify-download">Check its SHA-256 checksum</a> before opening it.</p>
         <p class="fine-print">Framework: CC BY 4.0 · Site code: MIT · Industry neutral · Assisted setup for capable AI chat tools</p>
@@ -188,8 +189,8 @@
       </div>
       <div class="start-actions">
         <a class="button button-primary" href="install.html">Open guided setup</a>
-        <a class="button button-secondary" href="business-before-agents-v0.1-preview.5.zip" download>Download the framework</a>
-        <button class="button button-secondary" id="copy-prompt" type="button" data-prompt="Start the Business Before Agents discovery interview. Follow the required opening orientation, ask one question at a time, and help me choose between a quick orientation and a practical business baseline." data-status-id="copy-status" data-copied-label="Starting prompt copied">Copy the starting prompt</button>
+        <a class="button button-secondary" href="business-before-agents-v0.1-preview.6.zip" download>Download the framework</a>
+        <button class="button button-secondary" id="copy-prompt" type="button" data-prompt="Start the Business Before Agents discovery interview. Follow the required opening orientation, ask one question at a time, and help me choose between a quick orientation and a practical business baseline." data-status-id="copy-status" data-copied-label="Starting prompt copied" data-analytics-event="Starting prompt copied">Copy the starting prompt</button>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </section>
@@ -262,7 +263,7 @@
       <p>Understand the work before designing the agent.</p>
     </div>
     <div class="footer-links">
-      <a href="business-before-agents-v0.1-preview.5.zip" download>Download</a>
+      <a href="business-before-agents-v0.1-preview.6.zip" download>Download</a>
       <a href="install.html">Setup help</a>
       <a id="footer-github-link" href="https://github.com/brewser123/business-before-agents">GitHub</a>
       <a href="evidence.html">Evidence</a>
