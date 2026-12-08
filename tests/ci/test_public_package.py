@@ -11,8 +11,8 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 DIST = ROOT / "dist"
-ARCHIVE = DIST / "business-before-agents-v0.1-preview.5.zip"
-PREFIX = "business-before-agents-v0.1-preview.5/"
+ARCHIVE = DIST / "business-before-agents-v0.1-preview.6.zip"
+PREFIX = "business-before-agents-v0.1-preview.6/"
 PACKAGE_EXTRAS = {
     "ATTRIBUTION.md", "BOOTSTRAP.md", "LICENSE", "SECURITY.md",
     "LICENSES/CC-BY-4.0.txt", "LICENSES/MIT.txt", "bootstrap.json",
@@ -30,6 +30,7 @@ class PageAssets(HTMLParser):
         self.csp = None
         self.referrer_policy = None
         self.scripts = []
+        self.script_attrs = []
         self.stylesheets = []
         self.inline_handlers = []
 
@@ -41,6 +42,7 @@ class PageAssets(HTMLParser):
             self.referrer_policy = attrs.get("content")
         if tag == "script":
             self.scripts.append(attrs.get("src"))
+            self.script_attrs.append(attrs)
         if tag == "link" and attrs.get("rel") == "stylesheet":
             self.stylesheets.append(attrs.get("href"))
         self.inline_handlers.extend(key for key in attrs if key.startswith("on"))
@@ -67,6 +69,11 @@ class PublicPackageTests(unittest.TestCase):
         self.assertEqual(
             hashlib.sha256(previous.read_bytes()).hexdigest(),
             "ecf3ebe90f76c6a6cfea5a33a3b7a2a889949f144dc9332fd510da83abbea237",
+        )
+        previous = DIST / "business-before-agents-v0.1-preview.5.zip"
+        self.assertEqual(
+            hashlib.sha256(previous.read_bytes()).hexdigest(),
+            "2a17ad637ca4f58ba4440048ec31fd63f78d0b1e9e4f12ff7a571cf5eb2f43fe",
         )
 
     def test_download_checksum_matches_archive_and_checker(self):
@@ -144,12 +151,23 @@ class PublicPackageTests(unittest.TestCase):
                 self.assertEqual(parsed.referrer_policy, "no-referrer")
                 self.assertIn("default-src 'none'", parsed.csp)
                 self.assertIn("script-src 'self'", parsed.csp)
+                self.assertIn("https://cloud.umami.is", parsed.csp)
+                self.assertIn("connect-src https://gateway.umami.is", parsed.csp)
                 self.assertIn("object-src 'none'", parsed.csp)
                 self.assertNotIn("unsafe-inline", parsed.csp)
                 self.assertNotIn("unsafe-eval", parsed.csp)
                 self.assertFalse(parsed.inline_handlers)
+                analytics = [attrs for attrs in parsed.script_attrs if attrs.get("src") == "https://cloud.umami.is/script.js"]
+                self.assertEqual(len(analytics), 1, "Exactly one Umami tracker is expected")
+                self.assertEqual(analytics[0].get("data-website-id"), "b95029de-4117-4ffe-8521-6fcc055de2a6")
+                self.assertEqual(analytics[0].get("data-domains"), "business-before-agents.pureboard1.chatgpt.site")
+                self.assertEqual(analytics[0].get("data-exclude-search"), "true")
+                self.assertEqual(analytics[0].get("data-exclude-hash"), "true")
+                self.assertEqual(analytics[0].get("data-do-not-track"), "true")
                 for asset in parsed.scripts + parsed.stylesheets:
                     self.assertIsNotNone(asset, "Inline script is not allowed")
+                    if asset == "https://cloud.umami.is/script.js":
+                        continue
                     self.assertFalse(asset.startswith(("http:", "https:", "//", "/")), asset)
                     self.assertTrue((DIST / asset).is_file(), asset)
         self.assertEqual(len(policies), 1, "All public pages should use the same CSP")

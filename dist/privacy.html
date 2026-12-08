@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://gateway.umami.is; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="description" content="Privacy guidance for Business Before Agents.">
   <title>Privacy · Business Before Agents</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b95029de-4117-4ffe-8521-6fcc055de2a6" data-domains="business-before-agents.pureboard1.chatgpt.site" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
   <main class="article-page">
@@ -32,7 +33,9 @@
     <p>Use the least amount of information needed for a useful answer. Prefer summaries, ranges, redaction, synthetic examples, and local processing when they preserve analytical value.</p>
 
     <h2>About visits to this website</h2>
-    <p>This site has no assessment form or business-data backend, and it adds no analytics script. Search and copy controls run in your browser. The hosting provider may process connection details such as your IP address and set security cookies. Information you enter into a separate AI chat tool is handled under that provider's terms and settings.</p>
+    <p>This site has no assessment form or business-data backend. It uses <a href="https://umami.is/privacy">Umami Cloud</a> to count page visits and three actions: opening guided setup from the main button, copying the setup message, and copying the starting prompt. A copy is counted only after your browser reports success. These counts cannot show whether you used a prompt in an AI tool.</p>
+    <p>Umami receives the page path, event name, and technical visit information such as your IP address and browser details to produce its statistics. The tracker is configured to omit URL search terms and fragments and to respect a browser's Do Not Track setting when available. We do not send business answers, FAQ searches, prompt text, or copied content to Umami. Search and copy controls still run in your browser. The website host may also process connection details and set security cookies.</p>
+    <p>Information you enter into a separate AI chat tool is handled under that provider's terms and settings. Read <a href="https://docs.umami.is/docs/metric-definitions">Umami's metric definitions</a> for details of its visit counts.</p>
 
     <h2>Report a security concern</h2>
     <p>Please use <a href="https://github.com/brewser123/business-before-agents/security/advisories/new">GitHub private vulnerability reporting</a> for a security concern. Do not put private business information or exploit details in a public issue.</p>

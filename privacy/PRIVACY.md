@@ -23,5 +23,5 @@ The framework cannot verify a platform's current privacy practices. Review the s
 
 ## Website visits
 
-The public website has no assessment form, business-data backend, or added analytics script. Search and copy controls operate in the browser. The hosting provider may still process connection details such as IP addresses and set operational security cookies. The website does not control how a separate AI chat provider stores or uses information entered there.
+The public website has no assessment form or business-data backend. It uses [Umami Cloud](https://umami.is/privacy) to count page views and three named actions: opening guided setup from the main button, successfully copying the setup message, and successfully copying the starting prompt. Umami processes technical visit details, including IP address and browser information, to estimate visitor counts. The tracker omits URL search terms and fragments and respects Do Not Track where available. No business answers, FAQ searches, prompt text, or copied content are sent as analytics events. Search and copy controls still operate in the browser. The hosting provider may also process connection details and set operational security cookies. Button counts do not prove that a prompt was used in an AI chat tool; that provider controls information entered there.
 

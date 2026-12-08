@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cloud.umami.is; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://gateway.umami.is; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
   <meta name="description" content="Beginner-friendly guided setup for Business Before Agents in a capable AI chat tool.">
   <title>Guided setup · Business Before Agents</title>
   <link rel="stylesheet" href="styles.css">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b95029de-4117-4ffe-8521-6fcc055de2a6" data-domains="business-before-agents.pureboard1.chatgpt.site" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
 </head>
 <body>
   <main class="article-page install-page">
@@ -27,7 +28,7 @@
       <pre class="prompt-box" id="setup-prompt-text">I would like to use the Business Before Agents framework, but I am not familiar with GitHub or installing files.
 
 Please read the guided setup at:
-https://github.com/brewser123/business-before-agents/blob/v0.1-preview.5/BOOTSTRAP.md
+https://github.com/brewser123/business-before-agents/blob/v0.1-preview.6/BOOTSTRAP.md
 
 First, tell me whether you can access that guide and its bootstrap.json file from the same release. Then guide me through the easiest setup method available in this AI chat tool. If you cannot access them, say so and tell me how to provide them.
 
@@ -36,12 +37,12 @@ Please follow these rules:
 - Use plain language and give me only one step at a time.
 - Do not ask me to use command-line tools, Git commands, or programming.
 - Do not claim the framework is ready until every required file has been verified.
-- If I use the ZIP download, follow BOOTSTRAP.md's checksum instructions before opening it. Compare its SHA-256 with SHA256SUMS.txt in the official v0.1-preview.5 GitHub Release. This page has a local browser checker. Say “checksum verified” only if you calculated the downloaded ZIP's hash and it matched. If I report a browser result, call it user-reported. If neither check is possible, say “checksum not verified” and offer the tagged GitHub files instead. Stop if the checksum differs.
+- If I use the ZIP download, follow BOOTSTRAP.md's checksum instructions before opening it. Compare its SHA-256 with SHA256SUMS.txt in the official v0.1-preview.6 GitHub Release. This page has a local browser checker. Say “checksum verified” only if you calculated the downloaded ZIP's hash and it matched. If I report a browser result, call it user-reported. If neither check is possible, say “checksum not verified” and offer the tagged GitHub files instead. Stop if the checksum differs.
 - If you cannot access the files directly, tell me exactly what to click, download, extract, or upload.
 - During setup, use only the specified public framework and release-verification files or copies I explicitly attach. Do not search my other connected accounts, contact anyone, change records or settings, or take actions outside this chat.
 - Do not ask me to share confidential business information during setup.
 - Stop after setup is complete and wait for me to say: “Start the Business Before Agents discovery interview.”</pre>
-      <button class="button button-primary" type="button" data-copy-target="setup-prompt-text" data-status-id="setup-copy-status" data-copied-label="Setup message copied">Copy the setup message</button>
+      <button class="button button-primary" type="button" data-copy-target="setup-prompt-text" data-status-id="setup-copy-status" data-copied-label="Setup message copied" data-analytics-event="Setup message copied">Copy the setup message</button>
       <p class="copy-status" id="setup-copy-status" role="status" aria-live="polite"></p>
     </section>
 
@@ -58,13 +59,13 @@ Please follow these rules:
         <p class="eyebrow">Using ChatGPT?</p>
         <h3>Use a private Project when possible.</h3>
         <p>A Project can keep related chats, sources, and instructions together. GitHub availability varies by plan and workspace, so the setup prompt includes a manual fallback.</p>
-        <a class="text-link" href="https://github.com/brewser123/business-before-agents/blob/v0.1-preview.5/platforms/chatgpt/GITHUB_GUIDED_SETUP.md">Read the ChatGPT guide <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="https://github.com/brewser123/business-before-agents/blob/v0.1-preview.6/platforms/chatgpt/GITHUB_GUIDED_SETUP.md">Read the ChatGPT guide <span aria-hidden="true">→</span></a>
       </section>
       <section class="sample-panel sample-panel-muted">
         <p class="eyebrow">Using Claude?</p>
         <h3>Add the approved files to Project Knowledge.</h3>
         <p>Claude's GitHub integration can add selected repository files to a Project and synchronize them after future releases.</p>
-        <a class="text-link" href="https://github.com/brewser123/business-before-agents/blob/v0.1-preview.5/platforms/claude/GITHUB_GUIDED_SETUP.md">Read the Claude guide <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="https://github.com/brewser123/business-before-agents/blob/v0.1-preview.6/platforms/claude/GITHUB_GUIDED_SETUP.md">Read the Claude guide <span aria-hidden="true">→</span></a>
       </section>
     </div>
 
@@ -78,17 +79,17 @@ Please follow these rules:
 
     <h2>Prefer to add the files yourself?</h2>
     <p>You can still download the complete framework and add its required files to a private chat or workspace. The ZIP includes the same guided setup and manifest. Keep approved checkpoints in storage you control so you can provide them again if your tool does not retain files.</p>
-    <a class="button button-secondary" href="business-before-agents-v0.1-preview.5.zip" download>Download the framework</a>
+    <a class="button button-secondary" href="business-before-agents-v0.1-preview.6.zip" download>Download the framework</a>
 
     <section class="verification-panel" id="verify-download" aria-labelledby="verify-download-title">
       <p class="eyebrow">Optional download check</p>
       <h2 id="verify-download-title">Check your ZIP before opening it.</h2>
-      <p>Select the ZIP you downloaded. This page calculates its SHA-256 checksum in your browser and compares it with the checksum published for the <a href="https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.5">official v0.1-preview.5 release</a>. The file stays on your device.</p>
+      <p>Select the ZIP you downloaded. This page calculates its SHA-256 checksum in your browser and compares it with the checksum published for the <a href="https://github.com/brewser123/business-before-agents/releases/tag/v0.1-preview.6">official v0.1-preview.6 release</a>. The file stays on your device.</p>
       <label for="zip-check-file"><strong>Choose the downloaded ZIP</strong></label>
-      <input id="zip-check-file" type="file" accept=".zip,application/zip" data-sha256="2a17ad637ca4f58ba4440048ec31fd63f78d0b1e9e4f12ff7a571cf5eb2f43fe">
+      <input id="zip-check-file" type="file" accept=".zip,application/zip" data-sha256="f5c96cee47484220da8d10394eaf67bd43cfe1fddfde9ad78dcb9ab714c46130">
       <p id="zip-check-status" role="status" aria-live="polite">No file checked yet.</p>
-      <p class="checksum-value">Expected SHA-256: <code>2a17ad637ca4f58ba4440048ec31fd63f78d0b1e9e4f12ff7a571cf5eb2f43fe</code></p>
-      <p class="fine-print">You can also <a href="https://github.com/brewser123/business-before-agents/releases/download/v0.1-preview.5/SHA256SUMS.txt">read the checksum file on GitHub</a>. A matching checksum confirms the downloaded bytes match this published ZIP; it does not prove that the site or your device is uncompromised.</p>
+      <p class="checksum-value">Expected SHA-256: <code>f5c96cee47484220da8d10394eaf67bd43cfe1fddfde9ad78dcb9ab714c46130</code></p>
+      <p class="fine-print">You can also <a href="https://github.com/brewser123/business-before-agents/releases/download/v0.1-preview.6/SHA256SUMS.txt">read the checksum file on GitHub</a>. A matching checksum confirms the downloaded bytes match this published ZIP; it does not prove that the site or your device is uncompromised.</p>
     </section>
 
     <div class="notice advisory-notice">
