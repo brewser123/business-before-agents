@@ -61,6 +61,8 @@ For each capability select **prohibited**, **prepare only**, **execute with spec
 - Behavior after rejection or no response:
 - Whether one approval may authorize repeated actions (default: no):
 
+For approval routed through a tool, can the designated reviewer use their existing authorized access to open the evidence for the exact proposed action and record approval or rejection? Receiving a notification alone does not confirm either ability. If access or the decision route is missing or unconfirmed, leave the action pending. Use an already authorized manual review route for that reviewer, such as a paper sign-off, if one exists; otherwise pause and ask the human owner to resolve the route. Do not create an account, grant access, or share a workflow under this approval design. Skip this tool-access check for paper-only review.
+
 ## Prohibited delegation
 
 List decisions and actions that must remain human-led. An AI-generated recommendation cannot approve another AI-generated action unless a separately authorized control system explicitly provides that authority.
